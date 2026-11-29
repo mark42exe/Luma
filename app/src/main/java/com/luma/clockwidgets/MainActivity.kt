@@ -49,9 +49,11 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         top.addView(text("L U M A", 14f, LumaStyle.TEXT, true).apply { letterSpacing = .22f })
-        val count = text("CLOCKS  /  02", 10f, LumaStyle.MUTED, true)
-        top.addView(count, LinearLayout.LayoutParams(0, -2, 1f).apply { gravity = Gravity.END })
-        root.addView(top)
+        val count = text("CLOCKS  /  02", 10f, LumaStyle.MUTED, true).apply {
+            gravity = Gravity.END
+        }
+        top.addView(count, LinearLayout.LayoutParams(0, -2, 1f))
+        root.addView(top, LinearLayout.LayoutParams(-1, -2))
 
         root.addView(text("Time, with a little more depth.", 31f, LumaStyle.TEXT, true).apply {
             setPadding(0, dp(30), 0, dp(8))

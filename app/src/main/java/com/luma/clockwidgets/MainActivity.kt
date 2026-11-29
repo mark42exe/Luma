@@ -68,7 +68,7 @@ class MainActivity : Activity() {
         section.addView(text("Add Luma to your home screen", 20f, LumaStyle.TEXT, true).apply {
             setPadding(0, dp(9), 0, dp(8))
         })
-        section.addView(text("1. Long-press an empty area on your home screen.\\n2. Choose Widgets, then find Luma.\\n3. Drag either clock onto your screen and resize it with the handles.\\n4. Tap a clock to change its 12/24-hour format.",
+        section.addView(text("1. Long-press an empty area on your home screen.\n2. Choose Widgets, then find Luma.\n3. Drag either clock onto your screen and resize it with the handles.\n4. Tap a clock to change its 12/24-hour format.",
             14f, LumaStyle.MUTED, false).apply { setLineSpacing(dp(5).toFloat(), 1f) })
         val sectionParams = LinearLayout.LayoutParams(-1, -2)
         sectionParams.topMargin = dp(22)

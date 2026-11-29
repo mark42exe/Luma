@@ -179,7 +179,7 @@ internal object ClockArtwork {
         }
         if(suffix.isNotEmpty()) {
             val label=Paint(Paint.ANTI_ALIAS_FLAG).apply { color=0xFFE6E8EB.toInt();textSize=h*.10f;typeface=Typeface.DEFAULT_BOLD }
-            c.drawText(suffix,frame.left+h*.10f,frame.top+h*.17f,label)
+            c.drawText(suffix,frame.left+h*.10f,frame.top+h*.11f,label)
         }
     }
 }

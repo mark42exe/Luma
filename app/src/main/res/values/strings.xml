@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Luma</string>
+    <string name="liquid_desc">Liquid Digital Clock</string>
+    <string name="pixel_desc">Pixel Matrix Clock</string>
+</resources>

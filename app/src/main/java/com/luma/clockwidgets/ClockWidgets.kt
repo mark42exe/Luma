@@ -89,11 +89,16 @@ internal object ClockArtwork {
         val use24 = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("24h_$id", false)
         val views = RemoteViews(context.packageName, R.layout.widget_clock)
         views.setImageViewBitmap(R.id.widget_art, render(w, h, pixel, use24))
-        val launch = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java),
+        val configure = Intent(context, WidgetConfigActivity::class.java)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+        val launch = PendingIntent.getActivity(context, id, configure,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         views.setOnClickPendingIntent(R.id.widget_root, launch)
         manager.updateAppWidget(id, views)
     }
+    fun previewBitmap(context: Context, width: Int, height: Int, pixel: Boolean, use24: Boolean): Bitmap =
+        render(width.coerceAtLeast(1), height.coerceAtLeast(1), pixel, use24)
+
     private fun render(w: Int, h: Int, pixel: Boolean, use24: Boolean): Bitmap {
         val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(b)

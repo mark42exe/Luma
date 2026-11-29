@@ -13,6 +13,6 @@
 - Latest app source commit: `0e6bf38834208bedc400c078f48bbc139e92c585`.
 - Latest successful app build: GitHub Actions run `46299658290`; APK artifact `Luma-debug` uploaded.
 - Cloud Android verification: app installs and opens; both widgets appear in the system widget picker; both can be added and resized horizontally and vertically; widget taps reopen per-instance settings; 12/24-hour previews update; separate Liquid Digital and Pixel Matrix instances retain different formats simultaneously.
-- Automatic minute-rollover timing and behavior on a physical device remain unverified.
+- Automatic clock refresh was observed on the cloud Android device after waiting across minute boundaries; physical-device behavior remains unverified.
 - Android limitation: `RemoteViews` cannot refract arbitrary launcher wallpaper pixels. The liquid-glass appearance is rendered artwork.
 - Update cadence: Android may batch inexact alarms during Doze or battery restrictions.

@@ -3,12 +3,10 @@ package com.luma.clockwidgets
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
-import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioButton
@@ -93,7 +91,7 @@ class MainActivity : Activity() {
         val preview = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_XY
             contentDescription = if (pixel) "Pixel Matrix clock preview" else "Liquid Digital clock preview"
-            setImageBitmap(ClockArtwork.previewBitmap(this@MainActivity, dp(320), dp(height), pixel, false))
+            setImageBitmap(ClockArtwork.previewBitmap(dp(320), dp(height), pixel, false))
             background = rounded(LumaStyle.SURFACE_ALT, 16)
         }
         card.addView(preview, LinearLayout.LayoutParams(-1, dp(height)))
@@ -170,7 +168,7 @@ class WidgetConfigActivity : Activity() {
         })
         val preview = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageBitmap(ClockArtwork.previewBitmap(this@WidgetConfigActivity, dp(320), dp(142), pixel, use24))
+            setImageBitmap(ClockArtwork.previewBitmap(dp(320), dp(142), pixel, use24))
         }
         root.addView(preview, LinearLayout.LayoutParams(-1, dp(142)))
         val group = RadioGroup(this).apply {
@@ -192,6 +190,9 @@ class WidgetConfigActivity : Activity() {
             isChecked = use24
         })
         root.addView(group)
+        group.setOnCheckedChangeListener { _, checkedId ->
+            preview.setImageBitmap(ClockArtwork.previewBitmap(dp(320), dp(142), pixel, checkedId == 24))
+        }
         root.addView(android.widget.Button(this).apply {
             text = "Save clock settings"
             isAllCaps = false

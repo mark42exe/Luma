@@ -23,7 +23,6 @@ class LiquidClockWidgetProvider : BaseClockWidget()
 class PixelMatrixWidgetProvider : BaseClockWidget()
 
 abstract class BaseClockWidget : AppWidgetProvider() {
-    private val pixel get() = this is PixelMatrixWidgetProvider
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         ids.forEach { ClockArtwork.updateOne(context, manager, it) }
         scheduleMinuteTick(context)
@@ -96,7 +95,7 @@ internal object ClockArtwork {
         views.setOnClickPendingIntent(R.id.widget_root, launch)
         manager.updateAppWidget(id, views)
     }
-    fun previewBitmap(context: Context, width: Int, height: Int, pixel: Boolean, use24: Boolean): Bitmap =
+    fun previewBitmap(width: Int, height: Int, pixel: Boolean, use24: Boolean): Bitmap =
         render(width.coerceAtLeast(1), height.coerceAtLeast(1), pixel, use24)
 
     private fun render(w: Int, h: Int, pixel: Boolean, use24: Boolean): Bitmap {
@@ -180,7 +179,7 @@ internal object ClockArtwork {
         }
         if(suffix.isNotEmpty()) {
             val label=Paint(Paint.ANTI_ALIAS_FLAG).apply { color=0xFFE6E8EB.toInt();textSize=h*.10f;typeface=Typeface.DEFAULT_BOLD }
-            c.drawText(suffix,frame.left+h*.10f,frame.top+h*.27f,label)
+            c.drawText(suffix,frame.left+h*.10f,frame.top+h*.17f,label)
         }
     }
 }

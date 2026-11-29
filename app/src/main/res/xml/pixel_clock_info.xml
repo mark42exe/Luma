@@ -1,0 +1,4 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp" android:minHeight="110dp" android:minResizeWidth="150dp" android:minResizeHeight="72dp"
+    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:initialLayout="@layout/widget_clock"
+    android:configure="com.luma.clockwidgets.WidgetConfigActivity" android:updatePeriodMillis="1800000" android:description="@string/pixel_desc" />
